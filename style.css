@@ -1,0 +1,489 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #eee;
+    --gold: #f1c40f;
+    --evil: #9b59b6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 3em;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 1.2em;
+}
+
+.screen {
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Setup Screen */
+.setup-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.setup-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--secondary-color);
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.form-group input[type="range"] {
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--primary-color);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.form-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--secondary-color);
+    cursor: pointer;
+}
+
+.role-info {
+    background: rgba(52, 152, 219, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.role-info h3 {
+    margin-bottom: 15px;
+    color: var(--gold);
+}
+
+#roles-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.role-item {
+    background: var(--primary-color);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* Buttons */
+.btn {
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    color: white;
+    width: 100%;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color), #1e8449);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger-color), #c0392b);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning-color), #d68910);
+    color: white;
+}
+
+/* Game Screen */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.round-info, .phase-info {
+    font-size: 1.1em;
+}
+
+#current-phase {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* Players Grid */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.player-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.player-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+}
+
+.player-card.leader {
+    border-color: var(--danger-color);
+}
+
+.player-card.in-team {
+    border-color: var(--success-color);
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+}
+
+.player-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.player-status {
+    font-size: 0.8em;
+    color: #888;
+}
+
+.player-status.leader-badge {
+    color: var(--danger-color);
+}
+
+.player-status.team-badge {
+    color: var(--success-color);
+}
+
+/* Action Area */
+.action-area {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.action-area h3 {
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    min-width: 150px;
+}
+
+/* Log Area */
+.log-area {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.log-area h3 {
+    margin-bottom: 15px;
+    color: var(--gold);
+}
+
+#game-logs {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    font-size: 0.9em;
+}
+
+.log-entry.important {
+    border-left: 4px solid var(--gold);
+}
+
+.log-entry.vote-approve {
+    border-left: 4px solid var(--success-color);
+}
+
+.log-entry.vote-reject {
+    border-left: 4px solid var(--danger-color);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+/* Role Card */
+.role-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+#my-role-icon {
+    font-size: 4em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#my-role-name {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.role-card.good {
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+}
+
+.role-card.evil {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
+#role-description {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+#other-bad-players {
+    background: rgba(155, 89, 182, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#bad-players-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+#bad-players-list li {
+    padding: 5px;
+    color: var(--evil);
+}
+
+/* Vote & Mission Buttons */
+.vote-buttons, .mission-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.vote-buttons .btn, .mission-buttons .btn {
+    min-width: 150px;
+    padding: 20px 30px;
+    font-size: 1.3em;
+}
+
+.team-display {
+    background: rgba(52, 152, 219, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* Game Over */
+#game-result-title {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+#game-result-message {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.final-roles {
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.final-player {
+    padding: 10px;
+    margin-bottom: 5px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.final-player.good {
+    border-left: 4px solid var(--success-color);
+}
+
+.final-player.evil {
+    border-left: 4px solid var(--danger-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .players-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}

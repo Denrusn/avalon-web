@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿瓦隆 -  网页版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚔️ 阿瓦隆 ⚔️</h1>
+            <p class="subtitle">抵抗组织：阿瓦隆</p>
+        </header>
+
+        <!-- 游戏开始界面 -->
+        <div id="setup-screen" class="screen">
+            <div class="card setup-card">
+                <h2>创建游戏</h2>
+                <div class="form-group">
+                    <label>玩家数量: <span id="player-count-display">5</span></label>
+                    <input type="range" id="player-count" min="5" max="10" value="5">
+                </div>
+                <div class="role-info" id="role-info">
+                    <h3>角色分配</h3>
+                    <div id="roles-display"></div>
+                </div>
+                <button id="start-game" class="btn btn-primary">开始游戏</button>
+            </div>
+        </div>
+
+        <!-- 游戏进行界面 -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-header">
+                <div class="round-info">
+                    <span>回合: <span id="round-number">1</span>/5</span>
+                    <span>任务: <span id="mission-success">0</span> 成功 - <span id="mission-fail">0</span> 失败</span>
+                </div>
+                <div class="phase-info">
+                    <span id="current-phase">领袖选择阶段</span>
+                </div>
+            </div>
+
+            <div class="players-grid" id="players-grid"></div>
+
+            <div class="action-area" id="action-area">
+                <!-- 动态内容 -->
+            </div>
+
+            <div class="log-area" id="log-area">
+                <h3>游戏日志</h3>
+                <div id="game-logs"></div>
+            </div>
+        </div>
+
+        <!-- 角色揭示界面 -->
+        <div id="role-reveal" class="modal hidden">
+            <div class="modal-content">
+                <h2>你的角色</h2>
+                <div class="role-card" id="my-role-card">
+                    <span id="my-role-icon">👤</span>
+                    <span id="my-role-name">加载中...</span>
+                </div>
+                <p id="role-description"></p>
+                <div id="other-bad-players" class="hidden">
+                    <h4>其他坏人:</h4>
+                    <ul id="bad-players-list"></ul>
+                </div>
+                <button id="confirm-role" class="btn btn-primary">我知道了</button>
+            </div>
+        </div>
+
+        <!-- 队伍投票界面 -->
+        <div id="team-vote" class="modal hidden">
+            <div class="modal-content">
+                <h2>队伍投票</h2>
+                <p>请选择是否同意这支队伍出发任务:</p>
+                <div class="team-display" id="vote-team-display"></div>
+                <div class="vote-buttons">
+                    <button class="btn btn-success vote-approve" data-vote="approve">✅ 同意</button>
+                    <button class="btn btn-danger vote-reject" data-vote="reject">❌ 拒绝</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 任务执行界面 -->
+        <div id="mission-action" class="modal hidden">
+            <div class="modal-content">
+                <h2>执行任务</h2>
+                <p>作为任务成员，请选择:</p>
+                <div class="mission-buttons">
+                    <button class="btn btn-success mission-success" data-action="success">✅ 成功</button>
+                    <button class="btn btn-danger mission-fail" data-action="fail">❌ 失败</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏结束界面 -->
+        <div id="game-over" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="game-result-title">游戏结束</h2>
+                <p id="game-result-message"></p>
+                <div class="final-roles" id="final-roles"></div>
+                <button id="play-again" class="btn btn-primary">再来一局</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
